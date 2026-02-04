@@ -1,0 +1,17 @@
+<div class="card">
+    <div class="card-body">
+        <ul class="list-group" *ngIf="todoInfo.length> 0 ; else noTodo">
+            <li class="list-group-item d-flex justify-content-between align-items-center" *ngFor="let todo of todoInfo ; trckBy: trackById">
+                <strong>{{todo.todoItem}}</strong>
+
+                <div >
+              <button  mat-mini-fab color="primary"  (click)="onEditTodo(todo)" class="mr-3"><mat-icon >edit</mat-icon></button>
+              <button  mat-mini-fab color="warn" (click)="OnRemove(todo.todoId)"><mat-icon>delete</mat-icon></button>
+                </div>
+            </li>
+        </ul>
+        <ng-template #noTodo>
+             <p class="alert alert-info"> No Todoes Available!!!</p>
+        </ng-template>
+    </div>
+</div>

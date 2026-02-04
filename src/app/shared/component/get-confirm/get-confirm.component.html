@@ -1,0 +1,9 @@
+<p [innerHTML]="msg" *ngIf="msg; else noMsg"></p>
+<ng-template #noMsg>
+    <p>Are you sure want to remove todoItem ? </p>
+</ng-template>
+
+<div class="d-flex justify-content-between align-items-center">
+    <button mat-raised-button color="primary" (click)="onClose(true)">yes</button>
+    <button mat-raised-button color="warn" (click)="onClose(false)">No</button>
+</div>

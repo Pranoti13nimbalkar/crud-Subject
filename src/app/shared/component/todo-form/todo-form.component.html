@@ -1,0 +1,17 @@
+<div class="card">
+    <div class="card-body">
+          <h2>{{isinEditMode ? 'Update Todo ' : ' Add Todo'}}</h2>
+        <form [formGroup]="todoForm" (ngSubmit)="onTodoSubmit()">
+          <div class="form-group">
+            <label for="todoItem">TodoItem*</label>
+            <div class="d-flex justify-content-between align-items-center">
+                  <input type="text" class="form-control mr-3" formControlName="todoItem">
+                  
+                  <button *ngIf="!isinEditMode"  mat-mini-fab color="primary" ><mat-icon>add</mat-icon></button>
+                  <button *ngIf="isinEditMode" type="button" mat-mini-fab color="primary" (click)="onUpdate()"><mat-icon>update</mat-icon></button>
+            </div>
+            <strong class="d-inline-block text-danger" *ngIf="TodoItem.touched && TodoItem.hasError('required')">TodoItem is Required field</strong>
+          </div>
+        </form>
+    </div>
+</div>
