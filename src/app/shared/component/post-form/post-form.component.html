@@ -1,0 +1,24 @@
+
+<mat-card>
+    <mat-card-content>
+       <h4 class="text-dark bg-info p-1 mb-1 text-center">{{isinEditMode ? 'Update Post' : 'Add Post' }}</h4> 
+        <form [formGroup]="postForm" (ngSubmit)="onPostSubmit()">
+            <div class="form-group">
+                <label for="title">Title*</label>
+                <input type="text" class="form-control" formControlName="title">
+            </div>
+             <div class="form-group">
+                <label for="body">Content*</label>
+                <input type="text" class="form-control" formControlName="body">
+            </div>
+             <div class="form-group">
+                <label for="userId">UserId*</label>
+                <select type="text" class="form-control" formControlName="userId">
+                    <option [value]="num" *ngFor="let num of userIdArr">{{num}}</option>
+                </select>
+            </div>
+            <button *ngIf="!isinEditMode"  mat-raised-button color="primary" class="w-100">Add Post</button>
+            <button *ngIf="isinEditMode" type="button"  (click)="onUpdate()" mat-raised-button color="primary"  class="w-100">Update post</button>
+        </form>
+    </mat-card-content>
+</mat-card>

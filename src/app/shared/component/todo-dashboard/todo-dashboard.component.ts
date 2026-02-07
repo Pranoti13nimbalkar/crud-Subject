@@ -57,7 +57,7 @@ export class TodoDashboardComponent implements OnInit {
     this._todoServ.todoRemoveSubObs$.subscribe(id =>{
       let getIndex = this.todoArr.findIndex(t=>t.todoId === id)
       this.todoArr.splice(getIndex,1)
-       this._snackbar.openSnackBar(`The todoItem with id ${id} remove  suucessfuly`)
+       this._snackbar.openSnackBar(`The todoItem with id ${id} remove  successfuly`)
     })
   }
 }

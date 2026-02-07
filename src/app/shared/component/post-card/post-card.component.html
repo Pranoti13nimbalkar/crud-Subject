@@ -1,0 +1,16 @@
+<mat-card class="card h-100">
+    <mat-card-title class="d-flex justify-content-between">
+             {{postObj.title}}
+             <span class="badge badge-warning">{{postObj.userId}}</span>
+    </mat-card-title>
+      <mat-divider inset></mat-divider>
+
+    <mat-card-content>
+        {{postObj.body}}
+    </mat-card-content>
+  <mat-divider inset></mat-divider>
+    <mat-card-actions>
+        <button mat-raised-button color="primary" (click)="onEdit()"><mat-icon>edit</mat-icon></button>
+        <button mat-raised-button color="warn" (click)="onRemove()"><mat-icon>delete</mat-icon></button>
+    </mat-card-actions>
+</mat-card>
